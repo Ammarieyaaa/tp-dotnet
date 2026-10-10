@@ -1,0 +1,58 @@
+@model ASPCoreFirstApp.Models.Movie
+
+@{
+    ViewData["Title"] = "Détails du Film";
+}
+
+<style>
+    .details-titre {
+        width: 70%;
+        margin: 20px auto 10px auto;
+    }
+
+    /* les deux blocs côte à côte */
+    .details-conteneur {
+        width: 70%;
+        margin: auto;
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    /* grande case à gauche : emplacement de l'image */
+    .details-image {
+        width: 200px;
+        height: 280px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 0.85rem;
+    }
+
+    /* carte à droite : ID et Nom */
+    .details-infos {
+        width: 280px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    .details-infos p {
+        margin: 0 0 6px 0;
+    }
+</style>
+
+<h2 class="details-titre">Détails du Film</h2>
+
+<div class="details-conteneur">
+    <div class="details-image">@Model.Name</div>
+
+    <div class="details-infos">
+        <p><strong>ID:</strong> @Model.Id</p>
+        <p><strong>Nom:</strong> @Model.Name</p>
+    </div>
+</div>
+
+<p class="details-titre">
+    <a asp-action="Index">← Retour à la liste</a>
+</p>
