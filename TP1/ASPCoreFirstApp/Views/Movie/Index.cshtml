@@ -1,0 +1,72 @@
+@model IEnumerable<ASPCoreFirstApp.Models.Movie>
+
+@{
+    ViewData["Title"] = "Liste des Films";
+}
+
+<style>
+    .films-titre {
+        width: 70%;
+        margin: 20px auto 10px auto; /* centré */
+    }
+
+    .films-table {
+        width: 70%;
+        margin: auto;              /* centre le tableau */
+        border-collapse: collapse; /* bordures collées */
+    }
+
+    .films-table th,
+    .films-table td {
+        padding: 14px 16px;        /* cellules bien espacées */
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .films-table th {
+        font-size: 0.85rem;
+    }
+
+    /* une ligne sur deux en gris */
+    .films-table tbody tr:nth-child(odd) {
+        background-color: #f0f0f0;
+    }
+
+    .films-table a {
+        text-decoration: none;
+    }
+
+    /* case vide à la place de l'image */
+    .image-vide {
+        width: 40px;
+        height: 50px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        background-color: #fff;
+    }
+</style>
+
+<h2 class="films-titre">Liste des Films</h2>
+
+<table class="films-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Image</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>
+                    @* lien construit par ASP.NET à partir des routes : /Movie/Details/{id} *@
+                    <a asp-action="Details" asp-route-id="@item.Id">@item.Name</a>
+                </td>
+                <td><div class="image-vide"></div></td>
+            </tr>
+        }
+    </tbody>
+</table>

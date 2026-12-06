@@ -1,0 +1,16 @@
+# Build .NET
+bin/
+obj/
+*.user
+.vs/
+.vscode/
+.idea/
+
+# Énoncés des TP (non versionnés)
+*.pdf
+# … sauf les comptes rendus
+!TP*/Compte_rendu_TP*.pdf
+
+# Secrets éventuels
+.env
+appsettings.*.local.json
